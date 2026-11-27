@@ -67,11 +67,18 @@ namespace OpenRCT2
         PaintSession& session, const Direction direction, const int32_t height, const TrackMetadata::SequenceTunnel& tunnel,
         const TrackMetadata::SequenceTunnelType tunnelType, const TunnelGroup tunnelGroup);
 
+    enum class TrackPaintSegmentOrder
+    {
+        preSupports,
+        postSupports,
+    };
+
     struct TrackPaintFunctionConfig
     {
         uint8_t spriteCount{};
         uint8_t tunnelCount{};
         bool woodenSupports{};
+        TrackPaintSegmentOrder segmentOrder{ TrackPaintSegmentOrder::postSupports };
         bool reversed{};
         bool trackSupportColours{};
     };
@@ -132,6 +139,12 @@ namespace OpenRCT2
                 elementArgs.spriteMap, imageId, height, elementArgs.boundingBoxes);
         }
 
+        const auto segments = sequenceDescriptor.blockedSegments[EnumValue(trackArgs.blockedSegmentsType)];
+        if constexpr (config.segmentOrder == TrackPaintSegmentOrder::preSupports)
+        {
+            PaintUtilSetSegmentSupportHeight(session, paintSegmentsRotate(segments, direction), 0xFFFF, 0);
+        }
+
         if constexpr (config.woodenSupports)
         {
             if (sequenceDescriptor.woodenSupports.subType != WoodenSupportSubType::null)
@@ -148,15 +161,27 @@ namespace OpenRCT2
             if (sequenceDescriptor.metalSupports.place != MetalSupportPlace::none)
             {
                 const Direction supportRotation = DirectionRotate(direction, sequenceDescriptor.extraSupportRotation);
+                int8_t supportHeight, supportHeightExtra;
+                if constexpr (config.segmentOrder == TrackPaintSegmentOrder::preSupports)
+                {
+                    supportHeight = elementArgs.supportHeights[modifiedTrackSequence][modifiedDirection];
+                    supportHeightExtra = 0;
+                }
+                else if constexpr (config.segmentOrder == TrackPaintSegmentOrder::postSupports)
+                {
+                    supportHeight = sequenceDescriptor.metalSupports.height;
+                    supportHeightExtra = elementArgs.supportHeights[modifiedTrackSequence][modifiedDirection];
+                }
                 MetalASupportsPaintSetupRotated(
-                    session, supportType.metal, sequenceDescriptor.metalSupports.place, supportRotation,
-                    elementArgs.supportHeights[modifiedTrackSequence][modifiedDirection],
-                    height + sequenceDescriptor.metalSupports.height, session.SupportColours);
+                    session, supportType.metal, sequenceDescriptor.metalSupports.place, supportRotation, supportHeightExtra,
+                    height + supportHeight, session.SupportColours);
             }
         }
 
-        const auto segments = sequenceDescriptor.blockedSegments[EnumValue(trackArgs.blockedSegmentsType)];
-        PaintUtilSetSegmentSupportHeight(session, paintSegmentsRotate(segments, direction), 0xFFFF, 0);
+        if constexpr (config.segmentOrder == TrackPaintSegmentOrder::postSupports)
+        {
+            PaintUtilSetSegmentSupportHeight(session, paintSegmentsRotate(segments, direction), 0xFFFF, 0);
+        }
 
         constexpr int16_t trackClearanceHeightCeil = Numerics::ceil2(trackArgs.clearanceHeight, kLandHeightStep);
         const auto generalSupportHeight = height + trackClearanceHeightCeil + sequenceDescriptor.generalSupportHeight;
