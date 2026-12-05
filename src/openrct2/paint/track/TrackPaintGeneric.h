@@ -90,6 +90,7 @@ namespace OpenRCT2
         TunnelGroup tunnelGroup{};
         TrackMetadata::SequenceTunnelType tunnelType{};
         uint8_t clearanceHeight{};
+        int8_t heightOffset{};
     };
 
     struct TrackPaintElementArgs
@@ -131,13 +132,13 @@ namespace OpenRCT2
         {
             paintTrackSprite(
                 session, modifiedDirection, ted.sequenceData.numSequences, modifiedTrackSequence, elementArgs.mapSpriteCount, 0,
-                elementArgs.spriteMap, imageId, height, elementArgs.boundingBoxes);
+                elementArgs.spriteMap, imageId, height + trackArgs.heightOffset, elementArgs.boundingBoxes);
         }
         if constexpr (config.spriteCount >= 2)
         {
             paintTrackSprite(
                 session, modifiedDirection, ted.sequenceData.numSequences, modifiedTrackSequence, elementArgs.mapSpriteCount, 1,
-                elementArgs.spriteMap, imageId, height, elementArgs.boundingBoxes);
+                elementArgs.spriteMap, imageId, height + trackArgs.heightOffset, elementArgs.boundingBoxes);
         }
 
         const auto segments = sequenceDescriptor.blockedSegments[EnumValue(trackArgs.blockedSegmentsType)];
@@ -175,8 +176,8 @@ namespace OpenRCT2
                     supportHeightExtra = elementArgs.supportHeights[modifiedTrackSequence][modifiedDirection];
                 }
                 MetalASupportsPaintSetupRotated(
-                    session, supportType.metal, supportPlace, supportRotation, supportHeightExtra, height + supportHeight,
-                    session.SupportColours);
+                    session, supportType.metal, supportPlace, supportRotation, supportHeightExtra,
+                    height + supportHeight + trackArgs.heightOffset, session.SupportColours);
             }
         }
 
