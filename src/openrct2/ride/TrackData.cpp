@@ -60,7 +60,7 @@ namespace OpenRCT2::TrackMetadata
         .allowedWallEdges = 0b1010,
         .flags = { SequenceFlag::hasHeightMarker },
         .woodenSupports = { WoodenSupportSubType::neSw },
-        .metalSupports = { MetalSupportPlace::centre, true },
+        .metalSupports = { { MetalSupportPlace::centre }, true },
         .blockedSegments = kFlatStraightBlockedSegments,
     };
 
@@ -69,7 +69,7 @@ namespace OpenRCT2::TrackMetadata
         .allowedWallEdges = 0b1010,
         .flags = { SequenceFlag::hasHeightMarker },
         .woodenSupports = { WoodenSupportSubType::neSw, WoodenSupportTransitionType::up25Deg },
-        .metalSupports = { MetalSupportPlace::centre, true },
+        .metalSupports = { { MetalSupportPlace::centre }, true },
         .blockedSegments = kFlatStraightBlockedSegments,
     };
 
@@ -78,7 +78,7 @@ namespace OpenRCT2::TrackMetadata
         .allowedWallEdges = 0b1010,
         .flags = { SequenceFlag::hasHeightMarker },
         .woodenSupports = { WoodenSupportSubType::neSw, WoodenSupportTransitionType::up60Deg },
-        .metalSupports = { MetalSupportPlace::centre, true },
+        .metalSupports = { { MetalSupportPlace::centre }, true },
         .blockedSegments = kFlatStraightBlockedSegments,
     };
 
@@ -87,7 +87,7 @@ namespace OpenRCT2::TrackMetadata
         .allowedWallEdges = 0b1010,
         .flags = { SequenceFlag::hasHeightMarker },
         .woodenSupports = { WoodenSupportSubType::neSw, WoodenSupportTransitionType::flatToUp25Deg },
-        .metalSupports = { MetalSupportPlace::centre, true },
+        .metalSupports = { { MetalSupportPlace::centre }, true },
         .blockedSegments = kFlatStraightBlockedSegments,
     };
 
@@ -96,7 +96,7 @@ namespace OpenRCT2::TrackMetadata
         .allowedWallEdges = 0b1010,
         .flags = { SequenceFlag::hasHeightMarker },
         .woodenSupports = { WoodenSupportSubType::neSw, WoodenSupportTransitionType::up25DegToUp60Deg },
-        .metalSupports = { MetalSupportPlace::centre, true },
+        .metalSupports = { { MetalSupportPlace::centre }, true },
         .blockedSegments = kFlatStraightBlockedSegments,
     };
 
@@ -105,7 +105,7 @@ namespace OpenRCT2::TrackMetadata
         .allowedWallEdges = 0b1010,
         .flags = { SequenceFlag::hasHeightMarker },
         .woodenSupports = { WoodenSupportSubType::neSw, WoodenSupportTransitionType::up60DegToUp25Deg },
-        .metalSupports = { MetalSupportPlace::centre, true },
+        .metalSupports = { { MetalSupportPlace::centre }, true },
         .blockedSegments = kFlatStraightBlockedSegments,
     };
 
@@ -114,7 +114,7 @@ namespace OpenRCT2::TrackMetadata
         .allowedWallEdges = 0b1010,
         .flags = { SequenceFlag::hasHeightMarker },
         .woodenSupports = { WoodenSupportSubType::neSw, WoodenSupportTransitionType::up25DegToFlat },
-        .metalSupports = { MetalSupportPlace::centre, true },
+        .metalSupports = { { MetalSupportPlace::centre }, true },
         .blockedSegments = kFlatStraightBlockedSegments,
     };
 
@@ -200,7 +200,7 @@ namespace OpenRCT2::TrackMetadata
         .allowedWallEdges = 0b1010,
         .flags = { SequenceFlag::hasHeightMarker },
         .woodenSupports = { WoodenSupportSubType::neSw },
-        .metalSupports = { MetalSupportPlace::centre, true },
+        .metalSupports = { { MetalSupportPlace::centre }, true },
         .blockedSegments = { {
             { PS::centre, PS::topRight, PS::bottomLeft },                                         // narrow
             { PS::right, PS::bottom, PS::centre, PS::topRight, PS::bottomLeft, PS::bottomRight }, // inverted
@@ -268,7 +268,7 @@ namespace OpenRCT2::TrackMetadata
         .allowedWallEdges = 0b1010,
         .flags = { SequenceFlag::hasHeightMarker },
         .woodenSupports = { WoodenSupportSubType::neSw, WoodenSupportTransitionType::flatToUp25Deg },
-        .metalSupports = { MetalSupportPlace::centre, true },
+        .metalSupports = { { MetalSupportPlace::centre }, true },
         .blockedSegments = { {
             { PS::centre, PS::topRight, PS::bottomLeft },                                         // narrow
             { PS::right, PS::bottom, PS::centre, PS::topRight, PS::bottomLeft, PS::bottomRight }, // inverted
@@ -281,7 +281,7 @@ namespace OpenRCT2::TrackMetadata
         .allowedWallEdges = 0b1010,
         .flags = { SequenceFlag::hasHeightMarker },
         .woodenSupports = { WoodenSupportSubType::neSw, WoodenSupportTransitionType::up25DegToFlat },
-        .metalSupports = { MetalSupportPlace::centre, true },
+        .metalSupports = { { MetalSupportPlace::centre }, true },
         .blockedSegments = { {
             { PS::centre, PS::topRight, PS::bottomLeft },                                         // narrow
             { PS::right, PS::bottom, PS::centre, PS::topRight, PS::bottomLeft, PS::bottomRight }, // inverted
@@ -294,7 +294,7 @@ namespace OpenRCT2::TrackMetadata
         .allowedWallEdges = 0b1010,
         .flags = { SequenceFlag::hasHeightMarker },
         .woodenSupports = { WoodenSupportSubType::neSw },
-        .metalSupports = { MetalSupportPlace::centre, true },
+        .metalSupports = { { MetalSupportPlace::centre }, true },
         .blockedSegments = { {
             { PS::centre, PS::topRight, PS::bottomLeft },                                         // narrow
             { PS::right, PS::bottom, PS::centre, PS::topRight, PS::bottomLeft, PS::bottomRight }, // inverted
@@ -525,7 +525,7 @@ namespace OpenRCT2::TrackMetadata
         .allowedWallEdges = 0b1010,
         .flags = { SequenceFlag::hasHeightMarker },
         .woodenSupports = { WoodenSupportSubType::neSw, WoodenSupportTransitionType::flatToUp60Deg },
-        .metalSupports = { MetalSupportPlace::centre, true },
+        .metalSupports = { { MetalSupportPlace::centre }, true },
         .blockedSegments = kFlatStraightBlockedSegments,
     };
 
@@ -534,7 +534,7 @@ namespace OpenRCT2::TrackMetadata
         .allowedWallEdges = 0b1010,
         .flags = { SequenceFlag::hasHeightMarker },
         .woodenSupports = { WoodenSupportSubType::neSw, WoodenSupportTransitionType::up60DegToFlat },
-        .metalSupports = { MetalSupportPlace::centre, true },
+        .metalSupports = { { MetalSupportPlace::centre }, true },
         .blockedSegments = kFlatStraightBlockedSegments,
     };
 
@@ -605,7 +605,7 @@ namespace OpenRCT2::TrackMetadata
         .clearance = { 0, 0, 0, 0, { 0b1111, 0 }, {} },
         .allowedWallEdges = 0b1010,
         .flags = { SequenceFlag::hasHeightMarker },
-        .metalSupports = { MetalSupportPlace::centre, true },
+        .metalSupports = { { MetalSupportPlace::centre }, true },
         .blockedSegments = kFlatStraightBlockedSegments,
     };
 
@@ -613,7 +613,7 @@ namespace OpenRCT2::TrackMetadata
         .clearance = { 0, 0, 0, 16, { 0b1111, 0b1100 }, {} },
         .allowedWallEdges = 0b1010,
         .flags = { SequenceFlag::hasHeightMarker },
-        .metalSupports = { MetalSupportPlace::centre, true },
+        .metalSupports = { { MetalSupportPlace::centre }, true },
         .blockedSegments = kUp25Seq0.blockedSegments,
     };
 
@@ -621,7 +621,7 @@ namespace OpenRCT2::TrackMetadata
         .clearance = { 0, 0, 0, 64, { 0b1111, 0b1100 }, {} },
         .allowedWallEdges = 0b1010,
         .flags = { SequenceFlag::hasHeightMarker },
-        .metalSupports = { MetalSupportPlace::centre, true },
+        .metalSupports = { { MetalSupportPlace::centre }, true },
         .blockedSegments = kUp60Seq0.blockedSegments,
     };
 
@@ -629,7 +629,7 @@ namespace OpenRCT2::TrackMetadata
         .clearance = { 0, 0, 0, 8, { 0b1111, 0 }, {} },
         .allowedWallEdges = 0b1010,
         .flags = { SequenceFlag::hasHeightMarker },
-        .metalSupports = { MetalSupportPlace::centre, true },
+        .metalSupports = { { MetalSupportPlace::centre }, true },
         .blockedSegments = kFlatToUp25Seq0.blockedSegments,
     };
 
@@ -637,7 +637,7 @@ namespace OpenRCT2::TrackMetadata
         .clearance = { 0, 0, 0, 32, { 0b1111, 0b1100 }, {} },
         .allowedWallEdges = 0b1010,
         .flags = { SequenceFlag::hasHeightMarker },
-        .metalSupports = { MetalSupportPlace::centre, true },
+        .metalSupports = { { MetalSupportPlace::centre }, true },
         .blockedSegments = kUp25ToUp60Seq0.blockedSegments,
     };
 
@@ -645,7 +645,7 @@ namespace OpenRCT2::TrackMetadata
         .clearance = { 0, 0, 0, 32, { 0b1111, 0b1100 }, {} },
         .allowedWallEdges = 0b1010,
         .flags = { SequenceFlag::hasHeightMarker },
-        .metalSupports = { MetalSupportPlace::centre, true },
+        .metalSupports = { { MetalSupportPlace::centre }, true },
         .blockedSegments = kUp60ToUp25Seq0.blockedSegments,
     };
 
@@ -653,7 +653,7 @@ namespace OpenRCT2::TrackMetadata
         .clearance = { 0, 0, 0, 8, { 0b1111, 0b1100 }, {} },
         .allowedWallEdges = 0b1010,
         .flags = { SequenceFlag::hasHeightMarker },
-        .metalSupports = { MetalSupportPlace::centre, true },
+        .metalSupports = { { MetalSupportPlace::centre }, true },
         .blockedSegments = kUp25ToFlatSeq0.blockedSegments,
     };
 
@@ -746,7 +746,7 @@ namespace OpenRCT2::TrackMetadata
         .allowedWallEdges = 0b1010,
         .flags = { SequenceFlag::hasHeightMarker },
         .woodenSupports = { WoodenSupportSubType::neSw },
-        .metalSupports = { MetalSupportPlace::centre, true },
+        .metalSupports = { { MetalSupportPlace::centre }, true },
         .blockedSegments = kFlatStraightBlockedSegments,
     };
 
@@ -755,7 +755,7 @@ namespace OpenRCT2::TrackMetadata
         .allowedWallEdges = 0b1010,
         .flags = { SequenceFlag::hasHeightMarker },
         .woodenSupports = { WoodenSupportSubType::neSw },
-        .metalSupports = { MetalSupportPlace::centre, true },
+        .metalSupports = { { MetalSupportPlace::centre }, true },
         .blockedSegments = kFlatStraightBlockedSegments,
     };
 
@@ -839,7 +839,7 @@ namespace OpenRCT2::TrackMetadata
         .allowedWallEdges = 0b0001,
         .flags = { SequenceFlag::hasHeightMarker },
         .woodenSupports = { WoodenSupportSubType::neSw, WoodenSupportTransitionType::up25even },
-        .metalSupports = { MetalSupportPlace::centre, false, kCoordsZStep },
+        .metalSupports = { {MetalSupportPlace::centre}, false, kCoordsZStep },
         .extraSupportRotation = 3,
         .blockedSegments = { {
             { PS::bottom, PS::centre, PS::topLeft, PS::bottomRight, PS::bottomLeft, PS::left }, // narrow
@@ -918,7 +918,7 @@ namespace OpenRCT2::TrackMetadata
         .allowedWallEdges = 0b0001,
         .flags = { SequenceFlag::hasHeightMarker },
         .woodenSupports = { WoodenSupportSubType::neSw, WoodenSupportTransitionType::up25even },
-        .metalSupports = { MetalSupportPlace::centre, false, kCoordsZStep },
+        .metalSupports = { { MetalSupportPlace::centre }, false, kCoordsZStep },
         .extraSupportRotation = 3,
         .blockedSegments = { {
             { PS::bottom, PS::centre, PS::topLeft, PS::bottomRight, PS::bottomLeft }, // narrow
@@ -934,7 +934,7 @@ namespace OpenRCT2::TrackMetadata
         .allowedWallEdges = 0b1010,
         .flags = { SequenceFlag::hasHeightMarker },
         .woodenSupports = { WoodenSupportSubType::neSw, WoodenSupportTransitionType::up25Deg },
-        .metalSupports = { MetalSupportPlace::centre, true },
+        .metalSupports = { { MetalSupportPlace::centre }, true },
         .blockedSegments = kFlatStraightBlockedSegments,
     };
 
@@ -950,21 +950,21 @@ namespace OpenRCT2::TrackMetadata
         .clearance = { 0, 0, 0, 8, { 0b1111, 0b1100 }, {} },
         .allowedWallEdges = 0b1010,
         .flags = { SequenceFlag::hasHeightMarker },
-        .metalSupports = { MetalSupportPlace::centre, true },
+        .metalSupports = { { MetalSupportPlace::centre }, true },
         .blockedSegments = kFlatStraightBlockedSegments,
     };
 
     static constexpr SequenceDescriptor kCableLiftHillSeq1 = {
         .clearance = { -32, 0, 0, 8, { 0b1111, 0b0011 }, {} },
         .allowedWallEdges = 0b1010,
-        .metalSupports = { MetalSupportPlace::centre, true },
+        .metalSupports = { { MetalSupportPlace::centre }, true },
         .blockedSegments = kFlatStraightBlockedSegments,
     };
 
     static constexpr SequenceDescriptor kCableLiftHillSeq2 = {
         .clearance = { -64, 0, -32, 32, { 0b1111, 0b0011 }, {} },
         .allowedWallEdges = 0b1010,
-        .metalSupports = { MetalSupportPlace::centre, true },
+        .metalSupports = { { MetalSupportPlace::centre }, true },
         .blockedSegments = kFlatStraightBlockedSegments,
     };
 
@@ -972,7 +972,7 @@ namespace OpenRCT2::TrackMetadata
         .clearance = { -96, 0, -96, 64, { 0b1111, 0b0011 }, {} },
         .allowedWallEdges = 0b1010,
         .flags = { SequenceFlag::hasHeightMarker },
-        .metalSupports = { MetalSupportPlace::centre, true },
+        .metalSupports = { { MetalSupportPlace::centre }, true },
         .blockedSegments = kFlatStraightBlockedSegments,
     };
 

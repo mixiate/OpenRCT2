@@ -85,6 +85,7 @@ namespace OpenRCT2
 
     struct TrackPaintTrackArgs
     {
+        TrackMetadata::SequenceMetalSupportType metalSupportType{};
         BlockedSegmentsType blockedSegmentsType{};
         TunnelGroup tunnelGroup{};
         TrackMetadata::SequenceTunnelType tunnelType{};
@@ -158,7 +159,8 @@ namespace OpenRCT2
         }
         else
         {
-            if (sequenceDescriptor.metalSupports.place != MetalSupportPlace::none)
+            const auto supportPlace = sequenceDescriptor.metalSupports.places[EnumValue(trackArgs.metalSupportType)];
+            if (supportPlace != MetalSupportPlace::none)
             {
                 const Direction supportRotation = DirectionRotate(direction, sequenceDescriptor.extraSupportRotation);
                 int8_t supportHeight, supportHeightExtra;
@@ -173,8 +175,8 @@ namespace OpenRCT2
                     supportHeightExtra = elementArgs.supportHeights[modifiedTrackSequence][modifiedDirection];
                 }
                 MetalASupportsPaintSetupRotated(
-                    session, supportType.metal, sequenceDescriptor.metalSupports.place, supportRotation, supportHeightExtra,
-                    height + supportHeight, session.SupportColours);
+                    session, supportType.metal, supportPlace, supportRotation, supportHeightExtra, height + supportHeight,
+                    session.SupportColours);
             }
         }
 

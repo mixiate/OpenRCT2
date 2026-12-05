@@ -250,15 +250,28 @@ namespace OpenRCT2::TrackMetadata
         }
     };
 
+    enum class SequenceMetalSupportType : uint8_t
+    {
+        upright,
+        inverted,
+    };
+    constexpr uint8_t kSequenceMetalSupportTypeCount = 2;
+
     struct SequenceMetalSupport
     {
-        MetalSupportPlace place = MetalSupportPlace::none;
+        std::array<MetalSupportPlace, kSequenceMetalSupportTypeCount> places{ { MetalSupportPlace::none,
+                                                                                MetalSupportPlace::none } };
         uint8_t alternates = false;
         int8_t height = 0;
 
         constexpr SequenceMetalSupport flipXAxis() const
         {
-            return SequenceMetalSupport{ metalSupportPlaceFlipXAxis(place), alternates, height };
+            auto newPlaces = places;
+            for (auto& place : newPlaces)
+            {
+                place = metalSupportPlaceFlipXAxis(place);
+            }
+            return SequenceMetalSupport{ newPlaces, alternates, height };
         }
     };
 
