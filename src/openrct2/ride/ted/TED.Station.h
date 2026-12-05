@@ -21,7 +21,7 @@ namespace OpenRCT2::TrackMetadata
         .flags = { SequenceFlag::entranceConnectionSE, SequenceFlag::entranceConnectionNW, SequenceFlag::trackOrigin,
                    SequenceFlag::disallowDoors, SequenceFlag::hasHeightMarker },
         .woodenSupports = { WoodenSupportSubType::neSw },
-        .metalSupports = { MetalSupportPlace::centre, true },
+        .metalSupports = { { MetalSupportPlace::centre }, true },
         .blockedSegments = blockedSegmentsAllTypes(kSegmentsAll),
     };
 
@@ -30,7 +30,7 @@ namespace OpenRCT2::TrackMetadata
         .flags = { SequenceFlag::entranceConnectionSE, SequenceFlag::entranceConnectionNW, SequenceFlag::trackOrigin,
                    SequenceFlag::disallowDoors, SequenceFlag::hasHeightMarker },
         .woodenSupports = { WoodenSupportSubType::neSw },
-        .metalSupports = { MetalSupportPlace::centre, true },
+        .metalSupports = { { MetalSupportPlace::centre }, true },
         .blockedSegments = blockedSegmentsAllTypes(kSegmentsAll),
     };
 
@@ -39,7 +39,7 @@ namespace OpenRCT2::TrackMetadata
         .flags = { SequenceFlag::entranceConnectionSE, SequenceFlag::entranceConnectionNW, SequenceFlag::trackOrigin,
                    SequenceFlag::disallowDoors, SequenceFlag::hasHeightMarker },
         .woodenSupports = { WoodenSupportSubType::neSw },
-        .metalSupports = { MetalSupportPlace::centre, true },
+        .metalSupports = { { MetalSupportPlace::centre }, true },
         .blockedSegments = blockedSegmentsAllTypes(kSegmentsAll),
     };
 
