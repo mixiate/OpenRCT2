@@ -225,4 +225,17 @@ namespace OpenRCT2
         .tunnelCount = 1,
         .reversed = true,
     };
+
+    constexpr auto kTPFC1Sprite1TunnelMetalSupportsAInverted = TrackPaintFunctionConfig{
+        .spriteCount = 1,
+        .tunnelCount = 1,
+        .segmentOrder = TrackPaintSegmentOrder::preSupports,
+    };
+
+    constexpr auto kTPFC1Sprite1TunnelMetalSupportsAInvertedReversed = TrackPaintFunctionConfig{
+        .spriteCount = 1,
+        .tunnelCount = 1,
+        .segmentOrder = TrackPaintSegmentOrder::preSupports,
+        .reversed = true,
+    };
 } // namespace OpenRCT2
