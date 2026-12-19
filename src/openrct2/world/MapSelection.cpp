@@ -18,9 +18,8 @@ CoordsXY gMapSelectPositionB;
 CoordsXYZ gMapSelectArrowPosition;
 uint8_t gMapSelectArrowDirection;
 
-static std::vector<CoordsXY> _mapSelectionTiles;
+static std::unordered_set<CoordsXY, OpenRCT2::MapSelection::CoordsXYHash> _mapSelectionTiles;
 static bool _mapSelectionTilesInvalidate = false;
-
 static MapSelectFlags _previousMapSelectFlags;
 static MapSelectType _previousMapSelectType;
 static CoordsXY _previousMapSelectPositionA;
@@ -59,13 +58,18 @@ namespace OpenRCT2::MapSelection
 
     void addSelectedTile(const CoordsXY& coords)
     {
-        _mapSelectionTiles.push_back(coords);
+        _mapSelectionTiles.insert(coords);
         _mapSelectionTilesInvalidate = true;
     }
 
-    const std::vector<CoordsXY>& getSelectedTiles()
+    const std::unordered_set<CoordsXY, CoordsXYHash>& getSelectedTiles()
     {
         return _mapSelectionTiles;
+    }
+
+    bool isTileSelected(const CoordsXY& coords)
+    {
+        return _mapSelectionTiles.contains(coords);
     }
 
     void invalidate()

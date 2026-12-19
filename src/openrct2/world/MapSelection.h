@@ -11,6 +11,7 @@
 
 #include "../core/FlagHolder.hpp"
 
+#include <unordered_set>
 #include <vector>
 
 using Direction = uint8_t;
@@ -71,9 +72,21 @@ void setMapSelectRange(CoordsXY coords);
 
 namespace OpenRCT2::MapSelection
 {
+    struct CoordsXYHash
+    {
+        size_t operator()(const CoordsXY& coords) const
+        {
+            const uint64_t combined = (static_cast<uint64_t>(static_cast<uint32_t>(coords.x)) << 32)
+                | static_cast<uint32_t>(coords.y);
+            return std::hash<uint64_t>()(combined);
+        }
+    };
+
     void clearSelectedTiles();
     void addSelectedTile(const CoordsXY& coords);
-    const std::vector<CoordsXY>& getSelectedTiles();
+    const std::unordered_set<CoordsXY, CoordsXYHash>& getSelectedTiles();
+
+    bool isTileSelected(const CoordsXY& coords);
 
     void invalidate();
 } // namespace OpenRCT2::MapSelection
