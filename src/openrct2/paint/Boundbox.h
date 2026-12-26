@@ -42,11 +42,13 @@ struct BoundBoxXYZ
 
 constexpr BoundBoxXYZ kBoundingBoxUnimplemented{};
 
-template<size_t trackSequenceCount, size_t spriteCount>
-constexpr std::array<std::array<std::array<BoundBoxXYZ, spriteCount>, trackSequenceCount>, kNumOrthogonalDirections>
-    flipTrackSequenceBoundBoxesXAxis(
-        const std::array<std::array<std::array<BoundBoxXYZ, spriteCount>, trackSequenceCount>, kNumOrthogonalDirections>&
-            boundBoxes)
+template<const size_t sequenceCount, const size_t spriteCount>
+using TrackBoundingBoxes = std::array<
+    std::array<std::array<BoundBoxXYZ, spriteCount>, sequenceCount>, kNumOrthogonalDirections>;
+
+template<size_t sequenceCount, size_t spriteCount>
+constexpr TrackBoundingBoxes<sequenceCount, spriteCount> flipTrackSequenceBoundBoxesXAxis(
+    const TrackBoundingBoxes<sequenceCount, spriteCount>& boundBoxes)
 {
     auto flippedBoundBoxes = boundBoxes;
     flippedBoundBoxes[0] = boundBoxes[3];

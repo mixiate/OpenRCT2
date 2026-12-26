@@ -87,10 +87,7 @@ namespace OpenRCT2
     static constexpr uint64_t kRightQuarterBankedHelixLargeUpSpriteMap = createSpriteMap<true>(
         kLeftQuarterBankedHelixLargeUpSpriteMapArray);
 
-    typedef std::array<
-        std::array<std::array<BoundBoxXYZ, kQuarterHelixSequenceSpriteCount>, kQuarterHelixSequenceCount>,
-        kNumOrthogonalDirections>
-        QuarterHelixBoundingBoxes;
+    using QuarterHelixBoundingBoxes = TrackBoundingBoxes<kQuarterHelixSequenceCount, kQuarterHelixSequenceSpriteCount>;
     extern const QuarterHelixBoundingBoxes kLeftQuarterHelixLargeUpBoundingBoxes;
     extern const QuarterHelixBoundingBoxes kRightQuarterHelixLargeUpBoundingBoxes;
 } // namespace OpenRCT2
